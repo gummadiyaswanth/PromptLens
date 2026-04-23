@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* ── Backgrounds: midnight navy → deep navy ── */
+  --bg-base:     #04091a;
+  --bg-surface:  #070f24;
+  --bg-elevated: #0a1830;
+  --bg-hover:    #0e2040;
+
+  /* ── Gold / Saffron — primary accent, CTAs, top scores ── */
+  --accent:        #f5a623;
+  --accent-bright: #fbbf24;
+  --accent-dim:    rgba(245, 166, 35, 0.1);
+  --accent-border: rgba(245, 166, 35, 0.28);
+  --accent-glow:   rgba(245, 166, 35, 0.18);
+
+  /* ── Blue spectrum ── */
+  --blue-bright: #60a5fa;
+  --blue-mid:    #3b82f6;
+  --blue-deep:   #1e40af;
+  --blue-dim:    rgba(96, 165, 250, 0.1);
+  --blue-border: rgba(96, 165, 250, 0.18);
+  --blue-glow:   rgba(59, 130, 246, 0.2);
+
+  /* ── Text ── */
+  --text-primary:   #dde8ff;
+  --text-secondary: #6b8fb5;
+  --text-tertiary:  #2a4060;
+
+  /* ── Borders ── */
+  --border-subtle:  rgba(96, 165, 250, 0.07);
+  --border-default: rgba(96, 165, 250, 0.14);
+  --border-accent:  rgba(245, 166, 35, 0.28);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-body, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* ── Blue radial glow from top — "deep ocean surface" ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1100px;
+  height: 700px;
+  background: radial-gradient(
+    ellipse at center top,
+    rgba(37, 99, 235, 0.22) 0%,
+    rgba(29, 78, 216, 0.1) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Grain texture overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.025;
+  mix-blend-mode: screen;
+}
+
+/* ── Text selection ── */
+::selection {
+  background: rgba(245, 166, 35, 0.25);
+  color: var(--text-primary);
+}
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(96, 165, 250, 0.15); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(96, 165, 250, 0.25); }
+
+.scrollbar-thin::-webkit-scrollbar { width: 3px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(96, 165, 250, 0.08); border-radius: 2px; }
+
+/* ── Staggered fade-up animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up   { animation: fadeUp 0.4s ease both; }
+.fade-up-1 { animation: fadeUp 0.4s 0.05s ease both; }
+.fade-up-2 { animation: fadeUp 0.4s 0.10s ease both; }
+.fade-up-3 { animation: fadeUp 0.4s 0.15s ease both; }
+.fade-up-4 { animation: fadeUp 0.4s 0.20s ease both; }
+.fade-up-5 { animation: fadeUp 0.4s 0.25s ease both; }
+.fade-up-6 { animation: fadeUp 0.4s 0.30s ease both; }
+
+/* ── Header top accent line ── */
+.accent-top-border { position: relative; }
+.accent-top-border::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--blue-mid) 30%,
+    var(--accent) 50%,
+    var(--blue-mid) 70%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+/* ── Textarea caret ── */
+.prompt-editor:focus { outline: none; box-shadow: none; }
+.prompt-editor { caret-color: var(--accent); }
+
+/* ── Kbd ── */
+kbd {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.7em;
+  background: rgba(96, 165, 250, 0.08);
+  border: 1px solid rgba(96, 165, 250, 0.18);
+  border-radius: 3px;
+  padding: 1px 5px;
+  color: var(--text-secondary);
+}
