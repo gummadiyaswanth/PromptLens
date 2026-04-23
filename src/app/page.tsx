@@ -264,6 +264,16 @@ export default function Home() {
         {/* Left: Editor + Analysis */}
         <div className="space-y-5">
 
+          {/* First-visit tagline */}
+          {currentVersions.length === 0 && !analyzing && (
+            <p
+              className="text-sm text-center fade-up"
+              style={{ color: "var(--text-tertiary)", fontFamily: "var(--font-body)" }}
+            >
+              Paste any prompt. Get a score, framework analysis, and an AI-improved version in seconds.
+            </p>
+          )}
+
           {/* Prompt editor card */}
           <div
             className="rounded-2xl overflow-hidden fade-up"
@@ -279,11 +289,13 @@ export default function Home() {
                 style={{ color: "var(--text-tertiary)", fontFamily: "var(--font-mono)" }}
               >
                 {currentVersions.length === 0
-                  ? "New Prompt"
+                  ? "Analyze with →"
                   : `Session · ${currentVersions.length} version${currentVersions.length > 1 ? "s" : ""}`}
               </span>
               <div className="flex items-center gap-2">
-                <span className="text-xs" style={{ color: "var(--text-tertiary)" }}>for</span>
+                {currentVersions.length > 0 && (
+                  <span className="text-xs" style={{ color: "var(--text-tertiary)" }}>for</span>
+                )}
                 <div className="relative">
                   <select
                     value={targetModel}
